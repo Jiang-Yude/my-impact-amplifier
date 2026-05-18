@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>08 · 對內 × 對外整合迴圈</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 60px 120px 48px;
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    column-gap: 90px;
+    align-items: start;
+  }
+
+  /* === 左欄：標題區 === */
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+  }
+
+  .ch-number {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 180px;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--line);
+    user-select: none;
+    margin-bottom: 28px;
+  }
+
+  .ch-title-main {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 80px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .ch-title-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 34px;
+    color: var(--mute);
+    line-height: 1.3;
+    margin-bottom: 48px;
+  }
+
+  .gold-quote {
+    margin-top: auto;
+    padding: 32px 36px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .gold-quote .gq-text {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.55;
+    color: var(--paper);
+  }
+
+  .gold-quote .gq-text strong {
+    color: var(--accent-soft);
+    font-weight: 900;
+  }
+
+  /* === 右欄：流程圖 === */
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding-top: 8px;
+  }
+
+  .flow-track {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    align-items: stretch;
+    position: relative;
+  }
+
+  /* Connector spine */
+  .flow-step::after {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 56px;
+    bottom: -16px;
+    width: 4px;
+    background: var(--line);
+  }
+
+  .flow-step:last-child::after {
+    display: none;
+  }
+
+  .step-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    flex-shrink: 0;
+  }
+
+  .step-dot {
+    width: 48px;
+    height: 48px;
+    background: var(--paper-deep);
+    border: 3px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display-en);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--mute);
+    letter-spacing: 0;
+    z-index: 1;
+    position: relative;
+  }
+
+  .flow-step:first-child .step-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .flow-step:last-child .step-dot {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: var(--paper);
+  }
+
+  .step-body {
+    padding: 8px 0 28px 0;
+  }
+
+  .step-label {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .step-label .accent {
+    color: var(--accent);
+  }
+
+  .step-label .sage {
+    color: var(--sage);
+  }
+
+  .step-sub {
+    font-family: var(--font-body-tc);
+    font-size: 22px;
+    color: var(--mute);
+    line-height: 1.45;
+  }
+
+  /* Arrow between steps — using unicode in pseudo element */
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 0 0 72px;
+    height: 32px;
+    margin: -4px 0;
+  }
+
+  .flow-arrow .arr {
+    font-size: 26px;
+    color: var(--accent);
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  .flow-arrow .arr-label {
+    font-family: var(--font-body-en);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  /* Re-entry arrow (last step back to first) */
+  .reentry {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 72px;
+  }
+
+  .reentry-line {
+    width: 120px;
+    height: 2px;
+    background: var(--sage);
+    position: relative;
+  }
+
+  .reentry-line::after {
+    content: '↺';
+    position: absolute;
+    right: -4px;
+    top: -14px;
+    font-size: 22px;
+    color: var(--sage);
+  }
+
+  .reentry-text {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--sage);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- 左欄 -->
+  <div class="left-col">
+    <span class="kicker">Chapter 06 · 整合迴圈</span>
+
+    <div class="ch-number">07</div>
+
+    <h1 class="ch-title-main">對內是源頭，<br>對外是結果</h1>
+    <p class="ch-title-en">Inner First,<br>Outer Follows</p>
+
+    <div class="gold-quote">
+      <p class="gq-text">
+        <strong>沒有對內的真實累積，<br>對外的影響力會是空殼。</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- 右欄：流程圖 -->
+  <div class="right-col">
+    <div class="flow-track">
+
+      <div class="flow-step">
+        <div class="step-marker">
+          <div class="step-dot">01</div>
+        </div>
+        <div class="step-body">
+          <div class="step-label"><span class="accent">對內變革成功</span></div>
+          <div class="step-sub">組織願意改、流程開始動</div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="step-marker">
+          <div class="step-dot">02</div>
+        </div>
+        <div class="step-body">
+          <div class="step-label">個人有價值 + 流程有效<br>+ 組織清楚自己的意義</div>
+          <div class="step-sub">三件事同時到位，不能只有其中一個</div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="step-marker">
+          <div class="step-dot">03</div>
+        </div>
+        <div class="step-body">
+          <div class="step-label">產出的東西品質高</div>
+          <div class="step-sub">不是速度快，是品質真的不同</div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="step-marker">
+          <div class="step-dot">04</div>
+        </div>
+        <div class="step-body">
+          <div class="step-label">對外影響力自然累積</div>
+          <div class="step-sub">永續報告、品牌、募資、案例</div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="step-marker">
+          <div class="step-dot">05</div>
+        </div>
+        <div class="step-body">
+          <div class="step-label">外部認可回饋進來</div>
+          <div class="step-sub">資源、合作、信任</div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="step-marker">
+          <div class="step-dot">06</div>
+        </div>
+        <div class="step-body">
+          <div class="step-label"><span class="sage">組織更有動力做下一輪變革</span></div>
+          <div class="step-sub">迴圈持續放大，複利累積</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reentry">
+      <div class="reentry-line"></div>
+      <span class="reentry-text">loop amplifies with each cycle</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 1 · the amplifier</span>
+  <span class="page-num">08 / 12</span>
+</div>
+
+</body>
+</html>

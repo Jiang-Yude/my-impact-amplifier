@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>09 · 跟火爐互補</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 56px 120px 44px;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 0;
+  }
+
+  /* === Header area === */
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ch-title-main {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 88px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .ch-title-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 38px;
+    color: var(--mute);
+    line-height: 1.2;
+  }
+
+  .ch-number-bg {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 160px;
+    line-height: 0.85;
+    color: var(--line-soft);
+    letter-spacing: -0.04em;
+    user-select: none;
+    padding-top: 8px;
+  }
+
+  /* === Quote block (upper half) === */
+  .quote-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 52px 36px 52px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 36px;
+    align-items: start;
+    margin-bottom: 36px;
+  }
+
+  .qmark {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 120px;
+    line-height: 0.65;
+    color: var(--accent);
+    height: 72px;
+    flex-shrink: 0;
+  }
+
+  .quote-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .quote-text {
+    font-family: var(--font-body-tc);
+    font-size: 26px;
+    line-height: 1.6;
+    color: rgba(250, 250, 245, 0.88);
+  }
+
+  .quote-interp {
+    font-family: var(--font-body-tc);
+    font-size: 23px;
+    line-height: 1.5;
+    color: rgba(250, 250, 245, 0.6);
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+  }
+
+  .quote-diff {
+    display: flex;
+    gap: 32px;
+    margin-top: 4px;
+  }
+
+  .diff-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .diff-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent-soft);
+    flex-shrink: 0;
+  }
+
+  .diff-text {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--paper);
+  }
+
+  .quote-attr-name {
+    font-family: var(--font-body-tc);
+    font-size: 19px;
+    color: rgba(250, 250, 245, 0.45);
+    margin-top: 8px;
+  }
+
+  /* === Table === */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body-tc);
+    font-size: 26px;
+  }
+
+  .comp-table thead tr {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .comp-table th {
+    padding: 12px 20px;
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mute);
+    text-align: left;
+  }
+
+  .comp-table th.col-tier { width: 200px; color: var(--ink); }
+  .comp-table th.col-huolu { color: var(--sage); }
+  .comp-table th.col-jiang { color: var(--accent); }
+
+  .comp-table tbody tr {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .comp-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .comp-table td {
+    padding: 14px 20px;
+    vertical-align: top;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .comp-table td.tier-label {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .comp-table td.huolu-cell {
+    color: var(--sage);
+    font-size: 24px;
+  }
+
+  .comp-table td.jiang-cell {
+    color: var(--accent);
+    font-size: 24px;
+  }
+
+  .comp-table td.dim-cell {
+    color: var(--line);
+    font-size: 22px;
+    font-style: italic;
+  }
+
+  .table-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .table-footer .accent { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header-row">
+    <div class="header-left">
+      <span class="kicker">Chapter 07 · 跟火爐互補</span>
+      <h1 class="ch-title-main">火爐 + 江，互補的兩塊</h1>
+      <p class="ch-title-en">Why We Complement</p>
+    </div>
+    <div class="ch-number-bg">08</div>
+  </div>
+
+  <!-- Quote block -->
+  <div class="quote-block">
+    <div class="qmark">"</div>
+    <div class="quote-inner">
+      <p class="quote-text">每一家初創公司都在把自己重新包裝成「企業轉型解決方案提供商」。行業裡的說法每幾個月就會換一次——上下文圖譜、行動系統、組織世界模型……</p>
+      <p class="quote-interp">市場很多人在喊「AI 組織轉型」，大多數是包裝。我們的差異化：</p>
+      <div class="quote-diff">
+        <div class="diff-item">
+          <div class="diff-dot"></div>
+          <span class="diff-text">真有方法論</span>
+        </div>
+        <div class="diff-item">
+          <div class="diff-dot"></div>
+          <span class="diff-text">真有案例</span>
+        </div>
+        <div class="diff-item" style="opacity: 0.5;">
+          <div class="diff-dot" style="background: rgba(250,250,245,0.3);"></div>
+          <span class="diff-text" style="font-weight: 400; font-size: 21px; color: rgba(250,250,245,0.55);">永力扶輪社 v5、湯老師、Vicky 已在跑</span>
+        </div>
+      </div>
+      <p class="quote-attr-name">Jaya Gupta · Foundation Capital · The next great moat, 2026-05</p>
+    </div>
+  </div>
+
+  <!-- Complement table -->
+  <div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th class="col-tier">層次</th>
+          <th class="col-huolu">火爐負責</th>
+          <th class="col-jiang">江負責</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tier-label">對外</td>
+          <td class="huolu-cell">永續報告、品牌、募款、社會敘事</td>
+          <td class="dim-cell">（配合）</td>
+        </tr>
+        <tr>
+          <td class="tier-label">對內</td>
+          <td class="dim-cell">（配合）</td>
+          <td class="jiang-cell">組織變革、流程設計、個人轉型</td>
+        </tr>
+        <tr>
+          <td class="tier-label">工具</td>
+          <td class="huolu-cell">AI × 知識管理</td>
+          <td class="jiang-cell">AI × 提煉隱性知識</td>
+        </tr>
+        <tr>
+          <td class="tier-label">客戶旅程</td>
+          <td class="huolu-cell">體驗會 → 工作坊 → 建置 → 年度陪跑</td>
+          <td class="jiang-cell">1V1 顧問 → 組織變革陪跑 → 進入商會生態</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-footer">兩條軸合起來 = <span class="accent">完整的影響力放大策略</span></div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 2 · the partnership</span>
+  <span class="page-num">09 / 12</span>
+</div>
+
+</body>
+</html>

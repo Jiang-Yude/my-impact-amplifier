@@ -1,0 +1,6 @@
+.DS_Store
+.vercel/
+node_modules/
+_preview/
+_template-*.html
+slides/_template-*.html

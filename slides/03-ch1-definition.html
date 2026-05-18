@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>03 · 影響力放大器定位</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 70px 120px 50px;
+    display: grid;
+    grid-template-columns: 1fr 720px;
+    column-gap: 100px;
+    align-items: stretch;
+  }
+
+  /* === 左欄：論述 === */
+  .narrative {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .ch-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 100px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 44px;
+  }
+
+  .ch-title .num-en {
+    display: block;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 38px;
+    color: var(--mute);
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+
+  .lede {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 44px;
+    max-width: 800px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .lede .accent {
+    color: var(--accent);
+  }
+
+  /* 雙軸表格 */
+  .axis-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+  }
+
+  .axis-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 22px 0;
+    align-items: start;
+  }
+
+  .axis-row:first-child {
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .axis-tag {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 4px;
+  }
+
+  .axis-tag.outer { color: var(--sage); }
+  .axis-tag.inner { color: var(--accent); }
+
+  .axis-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .axis-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 30px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .axis-items {
+    font-family: var(--font-body-tc);
+    font-size: 24px;
+    color: var(--mute);
+    line-height: 1.5;
+  }
+
+  .axis-note {
+    font-family: var(--font-body-tc);
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* === 右欄：黑底 hero quote === */
+  .hero-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 64px 56px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .quote-mark {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 180px;
+    line-height: 0.7;
+    color: var(--accent);
+    opacity: 0.95;
+    height: 90px;
+    margin-bottom: 24px;
+  }
+
+  .quote-text {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 90px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--paper);
+    margin-bottom: 36px;
+    flex: 1;
+  }
+
+  .quote-text .accent-hi {
+    color: var(--accent-soft);
+  }
+
+  .quote-text-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.35;
+    color: rgba(250, 250, 245, 0.6);
+    margin-bottom: 48px;
+  }
+
+  .quote-footer {
+    border-top: 1px solid rgba(250, 250, 245, 0.15);
+    padding-top: 28px;
+    font-family: var(--font-body-tc);
+    font-size: 22px;
+    color: rgba(250, 250, 245, 0.55);
+    line-height: 1.6;
+  }
+
+  .quote-footer strong {
+    color: rgba(250, 250, 245, 0.85);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="narrative">
+    <span class="kicker">Chapter 01 · 我們做的事</span>
+
+    <h1 class="ch-title">
+      <span class="num-en">No. 02 — The Amplifier</span>
+      影響力放大器
+    </h1>
+
+    <p class="lede">
+      我們提供的是<span class="accent">「影響力的放大策略」</span>。<br>
+      AI 是工具，主角是組織本來就有的真功夫。
+    </p>
+
+    <div class="axis-table">
+
+      <div class="axis-row">
+        <span class="axis-tag outer">對外</span>
+        <div class="axis-content">
+          <div class="axis-title">對外影響力</div>
+          <div class="axis-items">永續報告、ESG、品牌敘事、募款提案、社會價值揭露</div>
+          <div class="axis-note">火爐企劃已寫得很完整</div>
+        </div>
+      </div>
+
+      <div class="axis-row">
+        <span class="axis-tag inner">對內</span>
+        <div class="axis-content">
+          <div class="axis-title">對內影響力</div>
+          <div class="axis-items">組織變革、工作流程改變、個人轉型</div>
+          <div class="axis-note">江補的就是這條軸</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero-quote">
+    <div class="quote-mark">"</div>
+
+    <div class="quote-text">
+      對外是結果，<br>
+      <span class="accent-hi">對內是源頭。</span>
+    </div>
+
+    <div class="quote-text-en">
+      Outer is the result.<br>Inner is the source.
+    </div>
+
+    <div class="quote-footer">
+      只做對外 → 包裝。<br>
+      <strong>先做對內 → 真實累積，</strong><br>
+      對外的影響力自然長出來。
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 1 · the amplifier</span>
+  <span class="page-num">03 / 12</span>
+</div>
+
+</body>
+</html>

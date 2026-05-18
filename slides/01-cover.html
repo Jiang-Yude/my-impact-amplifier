@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>01 · 封面</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .cover-body {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 90px 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover-top {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .cover-date {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--mute);
+    letter-spacing: 0.02em;
+  }
+
+  .cover-date .num {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cover-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 220px;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .cover-title .accent-word {
+    color: var(--accent);
+  }
+
+  .cover-subtitle {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 50px;
+    line-height: 1.25;
+    color: var(--ink-soft);
+    letter-spacing: 0.005em;
+    margin-top: 36px;
+    max-width: 1500px;
+  }
+
+  .cover-subtitle .keyword {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .cover-tagline {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-top: 28px;
+    max-width: 1500px;
+  }
+
+  .cover-tagline .accent {
+    color: var(--accent);
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .cover-attribution {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cover-attribution .label {
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  .cover-attribution .name {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .cover-attribution .role {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-size: 26px;
+    color: var(--mute);
+    margin-top: 4px;
+  }
+
+  .cover-venue {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cover-venue .label {
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  .cover-venue .org {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 34px;
+    color: var(--ink);
+  }
+
+  .cover-venue .org-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--mute);
+  }
+
+  .sigil-stamp {
+    position: absolute;
+    top: 300px;
+    right: 120px;
+    width: 140px;
+    height: 140px;
+    background: var(--accent);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 96px;
+    letter-spacing: 0;
+    transform: rotate(-3deg);
+    box-shadow: 0 8px 24px rgba(192, 74, 26, 0.15);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="sigil-stamp">江</div>
+
+<div class="cover-body">
+
+  <div class="cover-top">
+    <div class="cover-date">
+      Series · 對外論述 No. <span class="num">01</span>
+    </div>
+
+    <h1 class="cover-title">
+      影響力<br>
+      <span class="accent-word">放大器</span>
+    </h1>
+
+    <p class="cover-subtitle">
+      The <span class="keyword">Impact Amplifier</span> ——<br>
+      what we really do, and why it matters now.
+    </p>
+
+    <div class="cover-tagline">
+      AI 是這個時代最好用的放大工具。<br>
+      但<span class="accent">主角，是組織本來就有的真功夫</span>。
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-attribution">
+      <span class="label">講者 · Speaker</span>
+      <div class="name">江昱德</div>
+      <div class="role">Jiang Yu-Te &nbsp;/&nbsp; <em>Tacit Knowledge Distillation Coach</em></div>
+    </div>
+
+    <div class="cover-venue">
+      <span class="label">場合 · For</span>
+      <div class="org">NPO / 公益 / 社會企業</div>
+      <div class="org-en">For Mission-driven Organizations</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">cover</span>
+  <span class="page-num">01 / 12</span>
+</div>
+
+</body>
+</html>

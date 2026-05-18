@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>11 · 不同場合，不同語言</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 52px 100px 44px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* === Header block === */
+  .page-header {
+    margin-bottom: 44px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .h1-group {
+    display: flex;
+    align-items: baseline;
+    gap: 36px;
+  }
+
+  .page-h1 {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 84px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .page-subtitle {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 36px;
+    color: var(--mute);
+    letter-spacing: 0.01em;
+  }
+
+  .page-num-badge {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 140px;
+    line-height: 1;
+    color: var(--line);
+    letter-spacing: -0.04em;
+    align-self: flex-end;
+    line-height: 0.85;
+  }
+
+  /* === 4-column table === */
+  .lang-table {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .table-head {
+    display: grid;
+    grid-template-columns: 400px 1fr 1fr;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .th {
+    padding: 18px 32px;
+    font-family: var(--font-body-tc);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 245, 0.75);
+    border-right: 1px solid rgba(250, 250, 245, 0.12);
+  }
+  .th:last-child { border-right: none; }
+
+  .table-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tr {
+    display: grid;
+    grid-template-columns: 400px 1fr 1fr;
+    flex: 1;
+    border-bottom: 1px solid var(--line);
+  }
+  .tr:last-child { border-bottom: none; }
+
+  /* NPO row — accent highlight */
+  .tr.highlight {
+    background: rgba(192, 74, 26, 0.07);
+  }
+  .tr.highlight .td:first-child {
+    border-left: 5px solid var(--accent);
+  }
+
+  .td {
+    padding: 22px 32px;
+    border-right: 1px solid var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .td:last-child { border-right: none; }
+
+  .domain-tag {
+    font-family: var(--font-body-tc);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .tr.highlight .domain-tag {
+    color: var(--accent);
+  }
+
+  .outer-lang {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .tr.highlight .outer-lang {
+    color: var(--accent);
+  }
+
+  .power-line {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  /* === Bottom strip quote === */
+  .bottom-strip {
+    margin-top: 24px;
+    padding: 20px 32px;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .strip-bar {
+    flex-shrink: 0;
+    width: 4px;
+    height: 48px;
+    background: var(--accent);
+  }
+
+  .strip-text {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.4;
+    color: var(--paper);
+    letter-spacing: 0.01em;
+  }
+
+  .strip-text strong {
+    color: var(--accent-soft);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="page-header">
+    <div class="header-left">
+      <span class="kicker">Chapter 09 · 同一個底層、不同的講法</span>
+      <div class="h1-group">
+        <h1 class="page-h1">不同場合，不同語言</h1>
+        <div class="page-subtitle">Same Core, Different Lens</div>
+      </div>
+    </div>
+    <div class="page-num-badge">10</div>
+  </div>
+
+  <div class="lang-table">
+    <div class="table-head">
+      <div class="th">領域</div>
+      <div class="th">對外語言</div>
+      <div class="th">有力的一句話</div>
+    </div>
+    <div class="table-body">
+
+      <div class="tr highlight">
+        <div class="td">
+          <div class="domain-tag">NPO / 公益 / 社企</div>
+        </div>
+        <div class="td">
+          <div class="outer-lang">影響力放大器</div>
+        </div>
+        <div class="td">
+          <div class="power-line">「成果不再散落、價值可以被看見。」</div>
+        </div>
+      </div>
+
+      <div class="tr">
+        <div class="td">
+          <div class="domain-tag">中小企業 / 商會 / 傳產</div>
+        </div>
+        <div class="td">
+          <div class="outer-lang">組織變革陪跑</div>
+        </div>
+        <div class="td">
+          <div class="power-line">「AI 時代的生死關鍵，是組織變革，不是工具。」</div>
+        </div>
+      </div>
+
+      <div class="tr">
+        <div class="td">
+          <div class="domain-tag">自由工作者 / 一人公司</div>
+        </div>
+        <div class="td">
+          <div class="outer-lang">累積複利</div>
+        </div>
+        <div class="td">
+          <div class="power-line">「這個時代的紅利，留給手上有真東西的人。」</div>
+        </div>
+      </div>
+
+      <div class="tr">
+        <div class="td">
+          <div class="domain-tag">個人 / 職場</div>
+        </div>
+        <div class="td">
+          <div class="outer-lang">思維提煉</div>
+        </div>
+        <div class="td">
+          <div class="power-line">「先把腦袋裡的價值整理出來，AI 才放大得了你。」</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <div class="strip-bar"></div>
+    <div class="strip-text">
+      對外語言可以隨領域變、隨時代演化。底層的「<strong>讓累積被 AI 放大</strong>」不變。
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 2 · the partnership</span>
+  <span class="page-num">11 / 12</span>
+</div>
+
+</body>
+</html>

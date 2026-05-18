@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>10 · 江的誠實邊界</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 56px 120px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* === Header === */
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ch-title-main {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 88px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .ch-title-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 38px;
+    color: var(--mute);
+    line-height: 1.2;
+  }
+
+  .ch-number-bg {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 160px;
+    line-height: 0.85;
+    color: var(--line-soft);
+    letter-spacing: -0.04em;
+    user-select: none;
+    padding-top: 8px;
+  }
+
+  /* === Two-column comparison === */
+  .compare-area {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 64px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+
+  .compare-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .col-header {
+    padding: 16px 28px;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .col-header.jiang-header {
+    background: var(--accent);
+  }
+
+  .col-header.others-header {
+    background: var(--sage);
+  }
+
+  .col-header-label {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--paper);
+    letter-spacing: 0.02em;
+  }
+
+  .col-header-sub {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-size: 20px;
+    color: rgba(250,250,245,0.7);
+  }
+
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-top: none;
+  }
+
+  .item-row {
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .item-row:last-child {
+    border-bottom: none;
+  }
+
+  .item-category {
+    font-family: var(--font-body-tc);
+    font-size: 17px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+    font-weight: 700;
+  }
+
+  .item-text {
+    font-family: var(--font-body-tc);
+    font-size: 27px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .item-text.strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Middle VS divider */
+  .vs-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 72px;
+    gap: 16px;
+  }
+
+  .vs-line {
+    width: 2px;
+    flex: 1;
+    background: var(--line);
+    max-height: 80px;
+  }
+
+  .vs-badge {
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--line);
+    background: var(--paper-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--mute);
+    flex-shrink: 0;
+  }
+
+  /* === Conclusion strip === */
+  .conclusion-strip {
+    margin-top: 28px;
+    background: var(--ink);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .conclusion-main {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 30px;
+    color: var(--paper);
+    line-height: 1.4;
+  }
+
+  .conclusion-main .accent { color: var(--accent-soft); }
+
+  .conclusion-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+    max-width: 580px;
+  }
+
+  .note-item {
+    font-family: var(--font-body-tc);
+    font-size: 19px;
+    color: rgba(250,250,245,0.55);
+    line-height: 1.45;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .note-item::before {
+    content: '—';
+    flex-shrink: 0;
+    color: rgba(250,250,245,0.3);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header-row">
+    <div class="header-left">
+      <span class="kicker">Chapter 08 · 誠實邊界</span>
+      <h1 class="ch-title-main">我能做什麼、做不到什麼</h1>
+      <p class="ch-title-en">My Honest Edges</p>
+    </div>
+    <div class="ch-number-bg">09</div>
+  </div>
+
+  <!-- Two-column compare -->
+  <div class="compare-area">
+
+    <!-- 江強的 -->
+    <div class="compare-col">
+      <div class="col-header jiang-header">
+        <div>
+          <div class="col-header-label">我（江）強的</div>
+          <div class="col-header-sub">My strengths</div>
+        </div>
+      </div>
+      <div class="item-list">
+        <div class="item-row">
+          <span class="item-category">技術 / 方法論</span>
+          <span class="item-text strong">AI 流程設計、知識庫架構</span>
+          <span class="item-text">提煉隱性知識、找變革亮點、選技術切點</span>
+        </div>
+        <div class="item-row">
+          <span class="item-category">案例實作</span>
+          <span class="item-text strong">已跑案例：永力扶輪社 v5、湯老師、Vicky</span>
+          <span class="item-text">不是規劃，是真實運行中的專案</span>
+        </div>
+        <div class="item-row">
+          <span class="item-category">個人轉型陪跑</span>
+          <span class="item-text strong">1V1 顧問、個人知識資產建置</span>
+          <span class="item-text">從個人到組織，由淺入深</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VS -->
+    <div class="vs-col">
+      <div class="vs-line"></div>
+      <div class="vs-badge">+</div>
+      <div class="vs-line"></div>
+    </div>
+
+    <!-- 別人強的 -->
+    <div class="compare-col">
+      <div class="col-header others-header">
+        <div>
+          <div class="col-header-label">別人強的</div>
+          <div class="col-header-sub">Where partners lead</div>
+        </div>
+      </div>
+      <div class="item-list">
+        <div class="item-row">
+          <span class="item-category">團隊溝通 / 引導</span>
+          <span class="item-text strong">引導師、組織溝通、促進會議共識</span>
+          <span class="item-text">火爐 / 引導師 / 組織變革顧問的強項</span>
+        </div>
+        <div class="item-row">
+          <span class="item-category">變革執行 / 文化塑造</span>
+          <span class="item-text strong">人際張力處理、內部政治、文化引導</span>
+          <span class="item-text">L3 組織變革案幾乎一定要找夥伴</span>
+        </div>
+        <div class="item-row">
+          <span class="item-category">商業載體 / ESG</span>
+          <span class="item-text strong">永續報告標準化、ESG 敘事、募款提案</span>
+          <span class="item-text">火爐已有完整交付路徑</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Conclusion strip -->
+  <div class="conclusion-strip">
+    <div class="conclusion-main">
+      兩塊合起來，才是<span class="accent">完整的組織變革陪跑</span>。
+    </div>
+    <div class="conclusion-notes">
+      <div class="note-item">我不承諾自己做不到的事（純內訓溝通、組織政治處理）</div>
+      <div class="note-item">L3 組織變革案幾乎一定要找夥伴一起做</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 2 · the partnership</span>
+  <span class="page-num">10 / 12</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>04 · 對內影響力三層</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 56px 120px 44px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-header {
+    margin-bottom: 36px;
+  }
+
+  .ch-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 84px;
+    line-height: 1.02;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+
+  .ch-title .num-en {
+    display: block;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 36px;
+    color: var(--mute);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+  }
+
+  .ch-title .sub-en {
+    display: block;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 38px;
+    color: var(--mute);
+    letter-spacing: 0.01em;
+    margin-top: 12px;
+  }
+
+  /* 三大編號縱列 */
+  .layers {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 0 0 auto;
+  }
+
+  .layer-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line-soft);
+    padding: 18px 0;
+    align-items: start;
+  }
+
+  .layer-row:last-child {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .layer-num {
+    font-family: var(--font-display-en);
+    font-weight: 700;
+    font-size: 68px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--line);
+    padding-top: 4px;
+    user-select: none;
+  }
+
+  .layer-row:nth-child(1) .layer-num { color: var(--accent-soft); }
+  .layer-row:nth-child(2) .layer-num { color: var(--line); }
+  .layer-row:nth-child(3) .layer-num { color: var(--sage); opacity: 0.4; }
+
+  .layer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .layer-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .layer-title-zh {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .layer-title-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 26px;
+    color: var(--mute);
+    letter-spacing: 0.01em;
+  }
+
+  .layer-desc {
+    font-family: var(--font-body-tc);
+    font-size: 23px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 1300px;
+  }
+
+  .layer-desc strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* 結尾 strip */
+  .closing-strip {
+    margin-top: 32px;
+    padding: 24px 40px;
+    background: var(--paper-deep);
+    border-left: 4px solid var(--accent);
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .closing-strip strong {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="page-header">
+    <span class="kicker">Chapter 02 · 對內影響力</span>
+    <h1 class="ch-title">
+      <span class="num-en">No. 03 — Inner Impact</span>
+      重塑三件事
+      <span class="sub-en">Re-shape What Counts</span>
+    </h1>
+  </div>
+
+  <div class="layers">
+
+    <div class="layer-row">
+      <div class="layer-num">01</div>
+      <div class="layer-content">
+        <div class="layer-title-row">
+          <span class="layer-title-zh">重塑個人的價值</span>
+          <span class="layer-title-en">Re-shape Personal Value</span>
+        </div>
+        <p class="layer-desc">個人從「執行者」升級為 <strong>judgment owner</strong>。重複的事 AI 做、判斷的事人做。一個人能做到的事，是過去的 10 倍以上——前提是手上要有真功夫、有真累積。</p>
+      </div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-num">02</div>
+      <div class="layer-content">
+        <div class="layer-title-row">
+          <span class="layer-title-zh">重塑工作流程的價值</span>
+          <span class="layer-title-en">Re-shape Workflow</span>
+        </div>
+        <p class="layer-desc">從「人 → 人 → 人」接力，變成「<strong>人 × AI × 人</strong>」協作網絡。AI 接走重複、人專注判斷。哪一段該人做、哪一段該 AI 做，要重新設計。</p>
+      </div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-num">03</div>
+      <div class="layer-content">
+        <div class="layer-title-row">
+          <span class="layer-title-zh">重塑組織的價值</span>
+          <span class="layer-title-en">Re-shape Organization</span>
+        </div>
+        <p class="layer-desc">組織從「規模優勢」轉向「<strong>智慧密度優勢</strong>」。一群有累積、有見識的人加上 AI，能做到任何小型團隊做不到的事。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="closing-strip">
+    底層都是同一件事：<strong>把腦袋裡的真功夫整理出來，讓 AI 放大它。</strong>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 1 · the amplifier</span>
+  <span class="page-num">04 / 12</span>
+</div>
+
+</body>
+</html>

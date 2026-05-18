@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>05 · Chapter 03 · 組織變革，AI 取代不了</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 60px 120px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* === 頁頭：kicker + 標題 === */
+  .page-header {
+    margin-bottom: 44px;
+  }
+
+  .ch-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 96px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-top: 16px;
+  }
+
+  .ch-title .num-en {
+    display: block;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 38px;
+    color: var(--mute);
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+
+  .ch-title .sub-en {
+    display: block;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 40px;
+    color: var(--ink-soft);
+    letter-spacing: 0.005em;
+    margin-top: 8px;
+  }
+
+  /* === 兩欄對比表 === */
+  .compare-wrap {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 8px 1fr;
+    column-gap: 0;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  /* 垂直分隔線 */
+  .divider-v {
+    width: 1px;
+    background: var(--line);
+    align-self: stretch;
+    margin: 0 60px;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+  }
+
+  .col-head {
+    font-family: var(--font-body-tc);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--line);
+  }
+
+  .col-head.can { color: var(--mute); }
+  .col-head.cannot { color: var(--accent); }
+
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+  }
+
+  .item {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-family: var(--font-body-tc);
+    font-size: 33px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .item:last-child {
+    border-bottom: none;
+  }
+
+  .item::before {
+    content: '—';
+    font-family: var(--font-display-en);
+    font-size: 24px;
+    color: var(--line);
+    flex-shrink: 0;
+  }
+
+  .col-cannot .item {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .col-cannot .item::before {
+    content: '✕';
+    font-family: var(--font-body-tc);
+    font-size: 22px;
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  /* === 底部 strip === */
+  .bottom-strip {
+    background: var(--ink);
+    color: var(--paper);
+    margin: 0 -120px;
+    padding: 26px 120px;
+    font-family: var(--font-body-tc);
+    font-size: 29px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  .bottom-strip strong {
+    color: var(--accent-soft);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="page-header">
+    <span class="kicker">Chapter 03 · 不可取代</span>
+    <h1 class="ch-title">
+      <span class="num-en">No. 04 &nbsp;&nbsp; Why Org Change Stays</span>
+      組織變革，AI 取代不了
+    </h1>
+  </div>
+
+  <div class="compare-wrap">
+
+    <div class="col">
+      <div class="col-head can">AI 可以做</div>
+      <div class="item-list">
+        <div class="item">寫文案、做報告、查資料</div>
+        <div class="item">跑流程、做計算、回答問答</div>
+        <div class="item">翻譯、整理、分類</div>
+        <div class="item">自動化重複的事</div>
+      </div>
+    </div>
+
+    <div class="divider-v"></div>
+
+    <div class="col col-cannot">
+      <div class="col-head cannot">AI 做不到</div>
+      <div class="item-list">
+        <div class="item">改變組織的運作邏輯</div>
+        <div class="item">設計人與人之間的權責分配</div>
+        <div class="item">處理組織內的真實人際張力</div>
+        <div class="item">創造一個讓人想留下來的文化</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-strip">
+    組織變革處理的，是 AI 永遠處理不了的東西——<strong>人與人之間的關係、信任、判斷、文化</strong>。
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 1 · the amplifier</span>
+  <span class="page-num">05 / 12</span>
+</div>
+
+</body>
+</html>

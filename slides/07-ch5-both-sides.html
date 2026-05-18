@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>07 · Chapter 05 · 老闆 + 員工，雙線都要做</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 52px 120px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* === 頁頭 === */
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .ch-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 88px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-top: 14px;
+  }
+
+  .ch-title .num-en {
+    display: block;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 36px;
+    color: var(--mute);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  /* === 雙表格縱向疊 === */
+  .tables-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 0;
+  }
+
+  /* 表格通用 */
+  .dual-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .dual-table th {
+    font-family: var(--font-body-tc);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding: 0 0 12px 0;
+    border-bottom: 2px solid var(--line);
+    text-align: left;
+  }
+
+  .dual-table th:not(:first-child) {
+    padding-left: 40px;
+  }
+
+  .dual-table td {
+    font-family: var(--font-body-tc);
+    font-size: 30px;
+    line-height: 1.45;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+    color: var(--ink-soft);
+  }
+
+  .dual-table td:not(:first-child) {
+    padding-left: 40px;
+  }
+
+  .dual-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* 角色欄 */
+  .col-role {
+    width: 140px;
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* 過去欄 */
+  .col-past {
+    width: 42%;
+    color: var(--mute);
+    font-style: italic;
+  }
+
+  .col-past .quote-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--mute);
+  }
+
+  /* 真實欄 */
+  .col-real {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .col-real strong {
+    color: var(--accent);
+  }
+
+  /* 分區標題 */
+  .section-label-row {
+    font-family: var(--font-body-tc);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label-row::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* 口頭承諾欄 */
+  .col-verbal {
+    width: 40%;
+    color: var(--mute);
+  }
+
+  /* 結構欄 */
+  .col-struct {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .col-struct strong {
+    color: var(--accent);
+  }
+
+  /* === 底部 strip === */
+  .bottom-strip {
+    background: var(--ink);
+    color: var(--paper);
+    margin: 0 -120px;
+    padding: 24px 120px;
+    font-family: var(--font-body-tc);
+    font-size: 28px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  .bottom-strip strong {
+    color: var(--accent-soft);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="page-header">
+    <span class="kicker">Chapter 05 · 雙線並進</span>
+    <h1 class="ch-title">
+      <span class="num-en">No. 06 &nbsp;&nbsp; Both Sides Must Move</span>
+      老闆 + 員工，雙線都要做
+    </h1>
+  </div>
+
+  <div class="tables-wrap">
+
+    <!-- 上半：雙角色對照 -->
+    <div>
+      <div class="section-label-row">過去的盲點 vs 真實該做的</div>
+      <table class="dual-table">
+        <thead>
+          <tr>
+            <th>角色</th>
+            <th>過去的反應</th>
+            <th>真實該做的</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-role">老闆</td>
+            <td class="col-past">「教我員工學就好」</td>
+            <td class="col-real"><strong>要懂、要拍方向</strong></td>
+          </tr>
+          <tr>
+            <td class="col-role">員工</td>
+            <td class="col-past">「我要改、老闆不給我改」</td>
+            <td class="col-real"><strong>後學工具</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 下半：結構承諾 4 條 -->
+    <div>
+      <div class="section-label-row">老闆口頭說 vs 結構必須對應（Jaya Gupta 4 條）</div>
+      <table class="dual-table">
+        <thead>
+          <tr>
+            <th colspan="1">老闆口頭說</th>
+            <th>結構必須對應</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-verbal">「重視客戶親近」</td>
+            <td class="col-struct">面向客戶的工作必須有<strong>高地位</strong></td>
+          </tr>
+          <tr>
+            <td class="col-verbal">「重視速度」</td>
+            <td class="col-struct">決策權必須<strong>下放到組織邊緣</strong></td>
+          </tr>
+          <tr>
+            <td class="col-verbal">「重視人才密度」</td>
+            <td class="col-struct"><strong>不能讓普通人定義整個運營節奏</strong></td>
+          </tr>
+          <tr>
+            <td class="col-verbal">「重視部署 / 落地」</td>
+            <td class="col-struct">接近現實的人需要<strong>權力，不只是責任</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="bottom-strip">
+    組織變革要做的，就是讓<strong>口頭承諾跟結構承諾對齊</strong>。
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 1 · the amplifier</span>
+  <span class="page-num">07 / 12</span>
+</div>
+
+</body>
+</html>

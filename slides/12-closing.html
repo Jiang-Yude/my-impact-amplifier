@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>12 · 真東西的時代來了</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  /* === Override body to dark === */
+  html, body {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  body {
+    background: var(--ink);
+  }
+
+  /* === Masthead override for dark bg === */
+  .masthead {
+    border-bottom: 1px solid rgba(250, 250, 245, 0.18);
+    color: rgba(250, 250, 245, 0.55);
+  }
+
+  .masthead .brand {
+    color: rgba(250, 250, 245, 0.85);
+  }
+
+  .masthead .meta span {
+    color: rgba(250, 250, 245, 0.55);
+  }
+
+  .masthead .meta span::before {
+    color: rgba(250, 250, 245, 0.2);
+  }
+
+  /* === Page layout === */
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* === Hero block (top 2/3) === */
+  .hero {
+    flex: 0 0 66%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 160px 40px;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 176px;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+  }
+
+  .hero-headline .accent-chars {
+    color: var(--accent);
+  }
+
+  .hero-headline-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 52px;
+    line-height: 1.25;
+    color: rgba(250, 250, 245, 0.55);
+    letter-spacing: 0.01em;
+    margin-top: 4px;
+  }
+
+  .hero-body {
+    margin-top: 8px;
+    max-width: 1440px;
+    text-align: center;
+  }
+
+  .hero-body p {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.55;
+    color: rgba(250, 250, 245, 0.82);
+    margin-bottom: 12px;
+  }
+
+  .hero-body p strong {
+    color: var(--paper);
+    font-weight: 900;
+  }
+
+  .hero-body p .accent-text {
+    color: var(--accent-soft);
+    font-weight: 900;
+  }
+
+  /* === Thanks block (bottom 1/3) === */
+  .thanks-block {
+    flex: 0 0 34%;
+    border-top: 1px solid rgba(250, 250, 245, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px 100px 20px;
+  }
+
+  .thanks-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+  }
+
+  .thanks-zh {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
+  .thanks-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 48px;
+    color: rgba(250, 250, 245, 0.5);
+  }
+
+  /* === Contact row === */
+  .contact-row {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .contact-label {
+    font-family: var(--font-body-tc);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 245, 0.4);
+  }
+
+  .contact-value {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 28px;
+    color: rgba(250, 250, 245, 0.8);
+  }
+
+  .contact-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(250, 250, 245, 0.14);
+  }
+
+  /* === End strip === */
+  .end-strip {
+    padding-top: 16px;
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 26px;
+    color: rgba(250, 250, 245, 0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* === Footer override for dark bg === */
+  .page-footer {
+    border-top: 1px solid rgba(250, 250, 245, 0.12);
+    color: rgba(250, 250, 245, 0.35);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Hero block -->
+  <div class="hero">
+    <div>
+      <div class="hero-headline">
+        <span class="accent-chars">真東西</span>的時代來了
+      </div>
+      <div class="hero-headline-en">The Era of Real Substance</div>
+    </div>
+
+    <div class="hero-body">
+      <p><strong>我們是影響力的放大器</strong>——把組織內的真功夫整理出來，用 AI 放大它。</p>
+      <p>AI 不取代你本人，<span class="accent-text">它只是放大你的累積</span>。</p>
+    </div>
+  </div>
+
+  <!-- Thanks block -->
+  <div class="thanks-block">
+    <div class="thanks-heading">
+      <span class="thanks-zh">謝謝</span>
+      <span class="thanks-en">Thank You.</span>
+    </div>
+
+    <div class="contact-row">
+      <div class="contact-item">
+        <span class="contact-label">LINE</span>
+        <span class="contact-value">[ 請補 ]</span>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">[ 請補 ]</span>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <span class="contact-label">Threads</span>
+        <span class="contact-value">[ 請補 ]</span>
+      </div>
+    </div>
+
+    <div class="end-strip">歡迎一對一聊。</div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">closing · the era of real substance</span>
+  <span class="page-num">12 / 12</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>06 · Chapter 04 · 不是要不要變，是怎麼變</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 70px 120px 50px;
+    display: grid;
+    grid-template-columns: 1fr 760px;
+    column-gap: 100px;
+    align-items: stretch;
+  }
+
+  /* === 左欄：論述 === */
+  .narrative {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .ch-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 100px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .ch-title .num-en {
+    display: block;
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 38px;
+    color: var(--mute);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+  }
+
+  .lede {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 37px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 36px;
+    max-width: 820px;
+  }
+
+  .lede .keyword {
+    color: var(--accent);
+  }
+
+  .body-text {
+    font-family: var(--font-body-tc);
+    font-size: 30px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 820px;
+  }
+
+  .body-text p {
+    margin-bottom: 20px;
+  }
+
+  .body-text strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .body-text .accent {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .ripple-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ripple-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: 28px;
+    color: var(--mute);
+    line-height: 1.4;
+  }
+
+  .ripple-list li::before {
+    content: '↳';
+    font-family: var(--font-body-en);
+    font-size: 22px;
+    color: var(--line);
+    flex-shrink: 0;
+  }
+
+  .source-note {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--font-body-tc);
+    font-size: 20px;
+    color: var(--mute);
+    line-height: 1.5;
+  }
+
+  .source-note .src-label {
+    font-size: 17px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* === 右欄：黑底 hero quote === */
+  .hero-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 64px 52px;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 32px;
+  }
+
+  .quote-mark {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 180px;
+    line-height: 0.7;
+    color: var(--accent);
+    opacity: 0.95;
+    height: 90px;
+  }
+
+  .quote-body {
+    align-self: start;
+  }
+
+  .quote-text {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 80px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--paper);
+    margin-bottom: 28px;
+  }
+
+  .quote-text .key {
+    color: var(--accent-soft);
+  }
+
+  .quote-text-en {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.3;
+    color: rgba(250, 250, 245, 0.6);
+  }
+
+  .quote-attr {
+    border-top: 1px solid rgba(250, 250, 245, 0.18);
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .quote-attr .who {
+    font-family: var(--font-display-tc);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--paper);
+  }
+
+  .quote-attr .who-detail {
+    font-family: var(--font-body-tc);
+    font-size: 19px;
+    color: rgba(250, 250, 245, 0.55);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="narrative">
+    <span class="kicker">Chapter 04 · 為什麼非變不可</span>
+
+    <h1 class="ch-title">
+      <span class="num-en">No. 05 &nbsp;&nbsp; Not Whether, But How</span>
+      不是要不要變，<br>是怎麼變
+    </h1>
+
+    <p class="lede">
+      AI 改變的是更<span class="keyword">底層</span>的東西：
+    </p>
+
+    <div class="body-text">
+      <p>
+        <strong>整個價值傳遞的方式</strong>，以及<strong>整個知識傳遞的方式</strong>。
+      </p>
+      <p>連動下來，全部會被重新定義：</p>
+      <ul class="ripple-list">
+        <li>組織的價值組合</li>
+        <li>商業地位</li>
+        <li>人員組成與人的角色</li>
+        <li>工具與流程</li>
+      </ul>
+    </div>
+
+    <div class="source-note">
+      <span class="src-label">引用 · Source</span>
+      Foundation Capital · Jaya Gupta（2026-05）<br>
+      <em>The next great moat</em>
+    </div>
+  </div>
+
+  <div class="hero-quote">
+    <div class="quote-mark">"</div>
+
+    <div class="quote-body">
+      <div class="quote-text">
+        現在不是「要不要<br>組織變革」，是<br>
+        「<span class="key">一定要、只能<br>討論如何變</span>」。
+      </div>
+      <div class="quote-text-en">
+        Not whether to change.<br>Only how.
+      </div>
+    </div>
+
+    <div class="quote-attr">
+      <div class="who">可見的都會被複製</div>
+      <div class="who-detail">產品、技術、UX——所有可見的部分<br>都會在 weeks / months 內被複製。<br>唯一不可被複製的，是組織底層的形態。</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">part 1 · the amplifier</span>
+  <span class="page-num">06 / 12</span>
+</div>
+
+</body>
+</html>

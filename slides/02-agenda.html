@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>02 · 大綱</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .page {
+    position: absolute;
+    top: 72px;
+    bottom: 60px;
+    left: 0; right: 0;
+    padding: 72px 120px 60px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 64px;
+  }
+
+  .agenda-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 96px;
+    line-height: 1.02;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+
+  .agenda-sub {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 38px;
+    color: var(--mute);
+    letter-spacing: 0.005em;
+    margin-top: 8px;
+  }
+
+  .series-no {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--mute);
+    letter-spacing: 0.06em;
+    margin-top: 16px;
+  }
+
+  /* 三欄並列 */
+  .agenda-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 64px;
+    flex: 1;
+    align-items: stretch;
+  }
+
+  .agenda-col {
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid var(--line);
+    padding-top: 40px;
+    position: relative;
+  }
+
+  .agenda-col:nth-child(2) {
+    border-top-color: var(--accent);
+  }
+
+  .col-num {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 100px;
+    line-height: 0.9;
+    color: var(--line-soft);
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    user-select: none;
+  }
+
+  .agenda-col:nth-child(2) .col-num {
+    color: var(--accent-soft);
+  }
+
+  .col-title {
+    font-family: var(--font-display-tc);
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .col-desc {
+    font-family: var(--font-body-tc);
+    font-size: 27px;
+    line-height: 1.6;
+    color: var(--mute);
+    flex: 1;
+  }
+
+  /* 底部 caption */
+  .bottom-strip {
+    margin-top: auto;
+    padding-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .caption-line {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .caption-text {
+    font-family: var(--font-display-en);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--mute);
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="brand">
+    <span class="sigil">江</span>江江教練 · Jiang Coaching
+  </div>
+  <div class="meta">
+    <span>對 NPO / 公益 / 社企場合</span>
+    <span>對外論述標準版</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="page-header">
+    <span class="kicker">Agenda · 大綱</span>
+    <h1 class="agenda-title">我們今天聊三件事</h1>
+    <p class="agenda-sub">Three Things</p>
+    <p class="series-no">No. 01</p>
+  </div>
+
+  <div class="agenda-cols">
+
+    <div class="agenda-col">
+      <div class="col-num">一</div>
+      <h2 class="col-title">影響力放大器<br>是什麼</h2>
+      <p class="col-desc">對 NPO 來說，這個定位的底層邏輯是什麼，跟「幫你做報告」有什麼本質上的差異。</p>
+    </div>
+
+    <div class="agenda-col">
+      <div class="col-num">二</div>
+      <h2 class="col-title">這個時代<br>為何需要組織變革</h2>
+      <p class="col-desc">AI 改變的不是工具，是整個價值傳遞跟知識傳遞的方式。現在討論的不是「要不要」，是「如何變」。</p>
+    </div>
+
+    <div class="agenda-col">
+      <div class="col-num">三</div>
+      <h2 class="col-title">跟火爐企劃<br>如何互補</h2>
+      <p class="col-desc">火爐負責對外影響力的交付路徑，江補的是對內影響力的方法論。兩條軸合起來才完整。</p>
+    </div>
+
+  </div>
+
+  <div class="bottom-strip">
+    <span class="caption-line"></span>
+    <span class="caption-text">30 分鐘 · 12 頁</span>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <span class="section-label">agenda</span>
+  <span class="page-num">02 / 12</span>
+</div>
+
+</body>
+</html>
